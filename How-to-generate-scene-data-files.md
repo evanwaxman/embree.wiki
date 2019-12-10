@@ -79,4 +79,29 @@ Set build mode to Debug. Configure by pressing 'c'. Then generate by pressing 'g
 
 If there aren't errors in the modified embree files then no errors should appear.
 
+***
+
 ### _Run Pathtracer Tutorial With 3D Models_
+
+As far as I know, the pathtracer tutorial only runs .obj and .ecs model files. Here's how you do that.
+
+1. Download your own model file and store in a path that makes sense (up to you). OR use one of my scene files stored on my Drive:
+
+> https://drive.google.com/drive/folders/1ggKadn22E9TUMPa8sI-AAAxJj-d9hn4e?usp=sharing
+
+
+2. Starting from the embree/ parent directory, enter the build/ directory:
+
+`cd build/`
+
+3. Run pathtracer, specifying the model file you want rendered:
+
+`./pathtracer --rtcore accel=bvh4.triangle4 --verbose 2 -i <path/to/model_file> --ambientlight 0.5 0.5 0.5`
+
+"rtcore accel=bvh4.triangle4" tells Embree to build a 4-way bvh (not sure if replacing 4 with 8 builds an 8-way bvh, that would have to be tested). 
+
+"--verbose 2" prints diagnostic information about what pathtracer is generating to the terminal
+
+"-i <path/to/model_file>" is what specifies the location of the .obj file. If using a .ecs file, replace -i with -c
+
+"--ambientlight 0.5 0.5 0.5" specifies lighting for the scene. This may or may not be necessary for your scene, also there are more lighting options (not sure what they are, you'll have to look that up). 
