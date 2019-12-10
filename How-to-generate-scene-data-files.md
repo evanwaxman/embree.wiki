@@ -104,4 +104,6 @@ As far as I know, the pathtracer tutorial only runs .obj and .ecs model files. H
 
 "-i <path/to/model_file>" is what specifies the location of the .obj file. If using a .ecs file, replace -i with -c
 
-"--ambientlight 0.5 0.5 0.5" specifies lighting for the scene. This may or may not be necessary for your scene, also there are more lighting options (not sure what they are, you'll have to look that up). 
+"--ambientlight 0.5 0.5 0.5" specifies lighting for the scene. This may or may not be necessary for your scene, also there are more lighting options (not sure what they are, you'll have to look that up).
+
+Note: My embree modification will only generate one frame and then exit. This is all that is needed to generate the files mentioned above. Once you run pathtracer, all that should be printed to the terminal (besides the diagnostic information by --verbose 2) is "4-way BVH" "FRAME BEGIN" "FRAME END" and "FILES GENERATED". Anything else probably means something is wrong.
