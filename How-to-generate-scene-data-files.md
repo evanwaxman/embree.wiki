@@ -96,7 +96,7 @@ As far as I know, the pathtracer tutorial only runs .obj and .ecs model files. H
 
 3. Run pathtracer, specifying the model file you want rendered:
 
-`./pathtracer --rtcore accel=bvh4.triangle4 --verbose 2 -i <path/to/model_file> --ambientlight 0.5 0.5 0.5`
+`./pathtracer --rtcore accel=bvh4.triangle4 --verbose 2 -i <path/to/model_file> --ambientlight 0.5 0.5 0.5 --size 512 512`
 
 "rtcore accel=bvh4.triangle4" tells Embree to build a 4-way bvh (not sure if replacing 4 with 8 builds an 8-way bvh, that would have to be tested). 
 
@@ -105,5 +105,7 @@ As far as I know, the pathtracer tutorial only runs .obj and .ecs model files. H
 "-i <path/to/model_file>" is what specifies the location of the .obj file. If using a .ecs file, replace -i with -c
 
 "--ambientlight 0.5 0.5 0.5" specifies lighting for the scene. This may or may not be necessary for your scene, also there are more lighting options (not sure what they are, you'll have to look that up).
+
+"--size 512 512" specifies the size of the image window generated. 512x512 is also the default size.
 
 Note: My embree modification will only generate one frame and then exit. This is all that is needed to generate the files mentioned above. Once you run pathtracer, all that should be printed to the terminal (besides the diagnostic information by --verbose 2) is "4-way BVH" "FRAME BEGIN" "FRAME END" and "FILES GENERATED". Anything else probably means something is wrong.
